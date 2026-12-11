@@ -1,0 +1,29 @@
+# Cloudflare Workers (Free plan). Do not enable paid features without the owner's approval.
+name = "anots-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# OAuth 2.0 *Web* client id(s) from Google Cloud Console, comma separated. Public value, not a secret.
+GOOGLE_CLIENT_IDS = ""
+# Limits chosen to stay inside the free tiers (see docs/ARCHITECTURE.md#cotas).
+MAX_FILE_BYTES = "20971520"          # 20 MiB per attachment
+ACCOUNT_QUOTA_BYTES = "1073741824"   # 1 GiB of attachments per account
+GLOBAL_QUOTA_BYTES = "9663676416"    # 9 GiB total, below R2's 10 GB-month free storage
+MAX_ATTACHMENTS = "5000"
+MAX_RECORDS = "50000"
+MAX_RECORD_BYTES = "262144"          # 256 KiB per encrypted note/space
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anots"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "anots-attachments"
+
+# Secrets (never commit them):  wrangler secret put PEPPER
+#   PEPPER: 32+ random bytes, base64. Keys HMAC of login verifiers, fake salts, nonces and tickets.
