@@ -1,5 +1,6 @@
 package app.anots.android.ui.settings
 
+import androidx.activity.compose.LocalActivity
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -216,7 +217,7 @@ private fun ExportRow() {
 @Composable
 fun AccountScreen() {
     val m = LocalMain.current
-    val activity = LocalContext.current as Activity
+    val activity = LocalActivity.current as Activity
     val scope = rememberCoroutineScope()
     val reauth = rememberReauth()
     var account by remember { mutableStateOf<AccountResponse?>(null) }
@@ -384,7 +385,7 @@ private fun CredentialDialog(withUsername: Boolean, onDismiss: () -> Unit, onCon
 @Composable
 fun SecurityScreen() {
     val m = LocalMain.current
-    val activity = LocalContext.current as FragmentActivity
+    val activity = LocalActivity.current as FragmentActivity
     val scope = rememberCoroutineScope()
     val ui by m.c.prefs.ui.collectAsState(initial = UiPrefs())
     var bio by remember { mutableStateOf(false) }

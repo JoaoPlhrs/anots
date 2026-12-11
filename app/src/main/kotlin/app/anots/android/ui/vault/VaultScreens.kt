@@ -1,5 +1,6 @@
 package app.anots.android.ui.vault
 
+import androidx.activity.compose.LocalActivity
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -186,7 +187,7 @@ fun UnlockScreen(c: AppContainer) {
     var bio by remember { mutableStateOf(false) }
     var logout by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as FragmentActivity
+    val activity = LocalActivity.current as FragmentActivity
 
     fun tryBiometric() {
         scope.launch {

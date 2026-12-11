@@ -46,10 +46,10 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DataObject
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DriveFileMove
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.outlined.FormatAlignCenter
-import androidx.compose.material.icons.outlined.FormatAlignLeft
-import androidx.compose.material.icons.outlined.FormatAlignRight
+import androidx.compose.material.icons.automirrored.outlined.FormatAlignLeft
+import androidx.compose.material.icons.automirrored.outlined.FormatAlignRight
 import androidx.compose.material.icons.outlined.FormatBold
 import androidx.compose.material.icons.outlined.FormatColorText
 import androidx.compose.material.icons.outlined.FormatItalic
@@ -60,7 +60,7 @@ import androidx.compose.material.icons.outlined.FormatUnderlined
 import androidx.compose.material.icons.outlined.HorizontalRule
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Label
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MoreVert
@@ -354,12 +354,12 @@ private fun Editor(initial: Note, snap: LibrarySnapshot?) {
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = "Mais opções") }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text("Etiquetas") }, leadingIcon = { Icon(Icons.Outlined.Label, null) }, onClick = { menu = false; tagsDialog = true })
+                        DropdownMenuItem(text = { Text("Etiquetas") }, leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Label, null) }, onClick = { menu = false; tagsDialog = true })
                         DropdownMenuItem(text = { Text("Tipo: ${content.type.label}") }, leadingIcon = { Icon(Icons.Outlined.Category, null) }, onClick = { menu = false; typeSheet = true })
                         if (content.type == NoteType.JOURNAL) {
                             DropdownMenuItem(text = { Text("Data do diário") }, leadingIcon = { Icon(Icons.Outlined.CalendarMonth, null) }, onClick = { menu = false; dateDialog = true })
                         }
-                        DropdownMenuItem(text = { Text("Mover para…") }, leadingIcon = { Icon(Icons.Outlined.DriveFileMove, null) }, onClick = { menu = false; moveDialog = true })
+                        DropdownMenuItem(text = { Text("Mover para…") }, leadingIcon = { Icon(Icons.AutoMirrored.Outlined.DriveFileMove, null) }, onClick = { menu = false; moveDialog = true })
                         DropdownMenuItem(text = { Text("Duplicar") }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = { menu = false; copyDialog = true })
                         DropdownMenuItem(
                             text = { Text(if (content.archived) "Desarquivar" else "Arquivar") },
@@ -613,7 +613,7 @@ private fun Toolbar(
             Tool(Icons.Outlined.DataObject, "Bloco de código", active = kind == TextKind.CODE) { state.setKind(TextKind.CODE) }
             if (focused.block is Block.Paragraph) {
                 val align = (focused.block as Block.Paragraph).align
-                Tool(when (align) { Align.START -> Icons.Outlined.FormatAlignLeft; Align.CENTER -> Icons.Outlined.FormatAlignCenter; Align.END -> Icons.Outlined.FormatAlignRight }, "Alinhamento") { state.cycleAlign() }
+                Tool(when (align) { Align.START -> Icons.AutoMirrored.Outlined.FormatAlignLeft; Align.CENTER -> Icons.Outlined.FormatAlignCenter; Align.END -> Icons.AutoMirrored.Outlined.FormatAlignRight }, "Alinhamento") { state.cycleAlign() }
             }
             if (kind != TextKind.QUOTE && kind != TextKind.CODE) {
                 Tool(Icons.AutoMirrored.Outlined.FormatIndentDecrease, "Diminuir recuo", enabled = focused.block.indentLevel > 0) { state.indent(-1) }

@@ -51,6 +51,7 @@ import kotlinx.coroutines.launch
 private enum class AuthPage { WELCOME, LOGIN, SIGNUP }
 
 fun errorMessage(e: Throwable): String = when (e) {
+    is NoGoogleAccountException -> "Nenhuma Conta Google disponível neste aparelho. Adicione uma nas configurações do Android."
     is LocalDataOfOtherAccountException -> "Este aparelho guarda dados de outra conta. Apague os dados locais em Ajustes antes de entrar com outra conta."
     else -> AccountService.message(e)
 }
@@ -62,7 +63,7 @@ fun AuthFlow(c: AppContainer) {
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as android.app.Activity
+    val activity = androidx.activity.compose.LocalActivity.current as android.app.Activity
 
     fun google() {
         scope.launch {

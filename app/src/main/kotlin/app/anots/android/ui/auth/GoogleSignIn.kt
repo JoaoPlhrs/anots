@@ -5,10 +5,13 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import app.anots.android.BuildConfig
 import app.anots.core.api.ApiClient
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+
+class NoGoogleAccountException : Exception("no google account")
 
 /** Google ID token + the server nonce it is bound to. */
 data class GoogleToken(val idToken: String, val nonce: String)
@@ -35,6 +38,8 @@ object GoogleSignIn {
             }
         } catch (e: GetCredentialCancellationException) {
             null
+        } catch (e: NoCredentialException) {
+            throw NoGoogleAccountException()
         }
     }
 }

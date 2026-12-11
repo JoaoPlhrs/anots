@@ -16,7 +16,7 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Notes
+import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Pets
@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 val SpaceIconSet: List<Pair<String, ImageVector>> = listOf(
-    "notes" to Icons.Outlined.Notes,
+    "notes" to Icons.AutoMirrored.Outlined.Notes,
     "person" to Icons.Outlined.Person,
     "key" to Icons.Outlined.Key,
     "school" to Icons.Outlined.School,
@@ -66,7 +66,7 @@ fun SpaceIcon(icon: String, color: Color, size: Int = 40, locked: Boolean = fals
         when {
             locked -> Icon(Icons.Outlined.Lock, contentDescription = "Protegido", tint = color, modifier = Modifier.size((size * 0.5).dp))
             icon.startsWith("emoji:") -> Text(icon.removePrefix("emoji:"), fontSize = (size * 0.48).sp)
-            else -> Icon(byName[icon] ?: Icons.Outlined.Notes, contentDescription = null, tint = color, modifier = Modifier.size((size * 0.55).dp))
+            else -> Icon(byName[icon] ?: Icons.AutoMirrored.Outlined.Notes, contentDescription = null, tint = color, modifier = Modifier.size((size * 0.55).dp))
         }
     }
 }

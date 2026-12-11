@@ -1,5 +1,6 @@
 package app.anots.android.ui.settings
 
+import androidx.activity.compose.LocalActivity
 import android.app.Activity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -64,7 +65,7 @@ fun rememberReauth(): Reauth {
 fun ReauthHost(r: Reauth, googleLinked: Boolean) {
     val action = r.pending ?: return
     val m = LocalMain.current
-    val activity = LocalContext.current as Activity
+    val activity = LocalActivity.current as Activity
     val scope = rememberCoroutineScope()
     val username by remember { m.c.prefs.data.map { it[Prefs.K.username] } }.collectAsState(initial = null)
     var pw by remember { mutableStateOf("") }

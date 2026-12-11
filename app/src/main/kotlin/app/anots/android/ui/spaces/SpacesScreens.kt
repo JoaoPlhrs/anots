@@ -2,6 +2,7 @@
 
 package app.anots.android.ui.spaces
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,7 +34,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.Sort
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.SpaceDashboard
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarOutline
@@ -166,7 +167,7 @@ fun SpacesScreen(snap: LibrarySnapshot) {
 @Composable
 fun SpaceUnlockDialog(space: Space, onDone: () -> Unit) {
     val m = LocalMain.current
-    val activity = LocalContext.current as FragmentActivity
+    val activity = LocalActivity.current as FragmentActivity
     var pw by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -254,7 +255,7 @@ fun SpaceScreen(snap: LibrarySnapshot, id: String) {
             }
             if (!locked) {
                 Box {
-                    IconButton(onClick = { sortMenu = true }) { Icon(Icons.Outlined.Sort, contentDescription = "Ordenar") }
+                    IconButton(onClick = { sortMenu = true }) { Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = "Ordenar") }
                     DropdownMenu(sortMenu, { sortMenu = false }) {
                         SortOrder.entries.forEach { o ->
                             DropdownMenuItem(text = { Text((if (space.meta.sort == o) "✓ " else "") + o.label) }, onClick = {

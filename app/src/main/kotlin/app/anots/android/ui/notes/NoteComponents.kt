@@ -26,7 +26,7 @@ import androidx.compose.material.icons.outlined.CheckBox
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.DriveFileMove
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.PushPin
@@ -168,7 +168,7 @@ fun BatchBar(count: Int, onClear: () -> Unit, onFavorite: () -> Unit, onMove: ()
             IconButton(onClick = onClear) { Icon(Icons.Outlined.Close, contentDescription = "Cancelar seleção") }
             Text("$count selecionada(s)", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
             IconButton(onClick = onFavorite) { Icon(Icons.Outlined.StarOutline, contentDescription = "Favoritar") }
-            IconButton(onClick = onMove) { Icon(Icons.Outlined.DriveFileMove, contentDescription = "Mover") }
+            IconButton(onClick = onMove) { Icon(Icons.AutoMirrored.Outlined.DriveFileMove, contentDescription = "Mover") }
             IconButton(onClick = onCopy) { Icon(Icons.Outlined.ContentCopy, contentDescription = "Copiar para espaço") }
             IconButton(onClick = onArchive) { Icon(Icons.Outlined.Archive, contentDescription = "Arquivar") }
             IconButton(onClick = onTrash) { Icon(Icons.Outlined.DeleteOutline, contentDescription = "Mover para a lixeira") }

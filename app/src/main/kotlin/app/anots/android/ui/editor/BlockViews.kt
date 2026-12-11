@@ -27,7 +27,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.Checkbox
@@ -284,7 +284,7 @@ fun FileView(state: EditorState, b: Block.File, onOpen: (AttachmentRef) -> Unit)
             Text(ref?.name ?: "Anexo indisponível", style = MaterialTheme.typography.bodyMedium)
             if (ref != null) Text(ctx.fileSizeLabel(ref.size) + " · " + ref.mime, style = MaterialTheme.typography.bodySmall, color = g.muted)
         }
-        if (ref != null) Icon(Icons.Outlined.OpenInNew, contentDescription = "Abrir", tint = g.muted)
+        if (ref != null) Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = "Abrir", tint = g.muted)
         IconButton(onClick = { state.removeBlock(b.id) }) { Icon(Icons.Outlined.Close, contentDescription = "Remover anexo") }
     }
 }
