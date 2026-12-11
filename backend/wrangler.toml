@@ -7,7 +7,7 @@ workers_dev = true
 [vars]
 # OAuth 2.0 *Web* client id(s) from Google Cloud Console, comma separated. Public value, not a secret.
 GOOGLE_CLIENT_IDS = ""
-# Limits chosen to stay inside the free tiers (see docs/ARCHITECTURE.md#cotas).
+# Limits chosen to stay inside the free tiers (see docs/CLOUDFLARE.md).
 MAX_FILE_BYTES = "20971520"          # 20 MiB per attachment
 ACCOUNT_QUOTA_BYTES = "1073741824"   # 1 GiB of attachments per account
 GLOBAL_QUOTA_BYTES = "9663676416"    # 9 GiB total, below R2's 10 GB-month free storage
