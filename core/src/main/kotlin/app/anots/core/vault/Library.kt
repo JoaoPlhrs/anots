@@ -120,12 +120,17 @@ class Library(
         unlockedAt.remove(id)
     }
 
-    /** Locks protected spaces whose auto-lock timeout elapsed. */
-    suspend fun lockExpiredSpaces(now: Long = clock()) {
+    /** Locks protected spaces whose auto-lock timeout elapsed. Returns true if any was locked. */
+    suspend fun lockExpiredSpaces(now: Long = clock()): Boolean {
+        var any = false
         for ((id, at) in unlockedAt.entries.toList()) {
             val p = space(id)?.meta?.protection as? SpaceProtection.Password ?: continue
-            if (now - at > p.autoLockSeconds * 1000L) lockSpace(id)
+            if (now - at > p.autoLockSeconds * 1000L) {
+                lockSpace(id)
+                any = true
+            }
         }
+        return any
     }
 
     fun touchSpace(id: String) { if (unlockedAt.containsKey(id)) unlockedAt[id] = clock() }

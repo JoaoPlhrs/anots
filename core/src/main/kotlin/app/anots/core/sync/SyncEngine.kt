@@ -30,6 +30,9 @@ data class SyncReport(
     val conflicts: Int,
     val uploaded: Int,
     val pendingAfter: Int,
+    /** Attachments that could not be uploaded because of a size or quota limit (kept locally). */
+    val blockedUploads: Int = 0,
+    val blockedReason: String? = null,
 )
 
 /**
@@ -54,28 +57,41 @@ class SyncEngine(
     private val mutex = Mutex()
 
     suspend fun sync(): SyncReport = mutex.withLock {
-        val uploaded = uploadAttachments()
+        val (uploaded, blocked) = uploadAttachments()
         var conflicts = 0
         val pull1 = pull().also { conflicts += it.second }
         val push = push().also { conflicts += it.second }
         // A second pull picks up versions returned by conflicts and keeps the cursor fresh.
         val pull2 = if (push.first > 0 || push.second > 0) pull().also { conflicts += it.second } else 0 to 0
-        SyncReport(pull1.first + pull2.first, push.first, conflicts, uploaded, store.dirtyCount())
+        SyncReport(pull1.first + pull2.first, push.first, conflicts, uploaded, store.dirtyCount(), blocked.size, blocked.firstOrNull())
     }
 
-    private suspend fun uploadAttachments(): Int {
+    /**
+     * Uploads pending encrypted attachments. A quota/size refusal does not block note sync:
+     * the file stays on the device (still pending) and the reason is reported to the UI.
+     */
+    private suspend fun uploadAttachments(): Pair<Int, List<String>> {
         var n = 0
+        val blocked = mutableListOf<String>()
         for (id in store.pendingUploads()) {
             val bytes = store.readEncryptedAttachment(id)
             if (bytes == null) {
                 store.markUploaded(id) // file vanished locally; nothing to upload
                 continue
             }
-            api.uploadAttachment(id, bytes)
+            try {
+                api.uploadAttachment(id, bytes)
+            } catch (e: ApiException) {
+                if (e.isQuota || e.status == 413) {
+                    blocked += e.code
+                    continue
+                }
+                throw e
+            }
             store.markUploaded(id)
             n++
         }
-        return n
+        return n to blocked
     }
 
     /** Returns (records applied, conflicts found). */

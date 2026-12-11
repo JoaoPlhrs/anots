@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A stacked note card with a folded corner and a small lock dot: original artwork. -->
+    <path android:fillColor="#33FFFFFF" android:pathData="M36,32h34a6,6 0 0,1 6,6v34a6,6 0 0,1 -6,6h-34a6,6 0 0,1 -6,-6v-34a6,6 0 0,1 6,-6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M32,36h30l10,10v28a6,6 0 0,1 -6,6h-34a6,6 0 0,1 -6,-6v-32a6,6 0 0,1 6,-6z" />
+    <path android:fillColor="#FFDDE5FF" android:pathData="M62,36v6a4,4 0 0,0 4,4h6z" />
+    <path android:fillColor="#FF4F7CFF" android:pathData="M36,52h24v3h-24zM36,59h28v3h-28zM36,66h18v3h-18z" />
+</vector>

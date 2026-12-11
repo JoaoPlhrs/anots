@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "anots"
-include(":core")
+include(":core", ":app")
