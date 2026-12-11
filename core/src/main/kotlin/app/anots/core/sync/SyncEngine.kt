@@ -140,6 +140,12 @@ class SyncEngine(
                 }
             }
             if (toSend.isEmpty()) return@repeat
+            // Respect the backend limits: at most MAX_PUSH changes and ~MAX_PUSH_BYTES per request.
+            var bytes = 0
+            val batch = toSend.takeWhile { bytes += (it.payload?.length ?: 0) + 200; bytes <= MAX_PUSH_BYTES }
+                .ifEmpty { toSend.take(1) }
+                .take(MAX_PUSH)
+            toSend.retainAll(batch.toSet())
             val resp = api.push(
                 PushRequest(toSend.map { PushChange(it.id, it.kind, it.keyId, it.serverRev, it.deleted, it.payload) }),
             )
@@ -203,7 +209,9 @@ class SyncEngine(
 
     companion object {
         const val PAGE = 200
-        private const val MAX_PUSH_ROUNDS = 50
+        const val MAX_PUSH = 40
+        const val MAX_PUSH_BYTES = 2 * 1024 * 1024
+        private const val MAX_PUSH_ROUNDS = 200
     }
 }
 
